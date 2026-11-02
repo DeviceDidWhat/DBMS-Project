@@ -1,0 +1,23 @@
+Objective 3: building an index on roll number of the student file
+17813 records, key = 8 chars, buffer pool 20 pages, index files LRU, scans MRU, bulk load fill factor 1.00
+
+Index construction (index file numbers, data file in brackets)
+method                      time ms  log.read log.write phys.read  phys.wrt  data log.rd
+existing file + inserts         8.3     35478     18029        23       132          453
+incremental (empty file)       10.8     35478     18029        65       174        17360
+bulk load (pre-sorted)          1.5         2        74         2        74          454
+  + sorting the file            7.8  (read 453 + wrote 454 data pages)
+
+Resulting index
+method                    height  pages leaves internal  leaf fill       keys
+existing file + inserts        2    110    109        1      64.4%      17810
+incremental (empty file)       2    110    109        1      64.4%      17810
+bulk load (pre-sorted)         2     72     71        1      98.6%      17810
+
+Queries: 2000 point (10% for missing keys), 200 range (100 records each)
+index built by                pt ms   idx log  idx phys data phys |     rg ms   idx log  idx phys data phys | answers
+existing file + inserts         5.7      7797      1833      1752 |       4.5     20660       356      2412 | ok
+incremental (empty file)        5.8      7797      1833      1752 |       5.2     20660       356      2412 | ok
+bulk load (pre-sorted)          5.2      7794      1751      1743 |       2.7     20599       246       674 | ok
+
+results written to results/index_build.csv, results/index_query.csv, results/index_results.md

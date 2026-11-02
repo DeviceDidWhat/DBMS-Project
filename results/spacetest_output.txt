@@ -1,0 +1,17 @@
+Objective 2: slotted pages vs static record management
+17813 student records, length 91..108 bytes (avg 98.7), 1759011 bytes in total
+page size 4096, buffer pool 20 pages, delete test removes 1 out of every 3 records
+
+scheme               max len rec/pg  pages  trunc data bytes    util |  pages    util |  pages    util | check
+                                                                     |   after delete |  after re-ins. |
+slotted (variable)  variable     39    453      0    1759011  94.80% |    453  63.19% |    454  94.59% | ok
+static (fixed)            64     63    283  17813    1140032  98.35% |    283  65.56% |    283  98.35% | ok
+static (fixed)            96     42    425  14321    1707226  98.07% |    425  65.38% |    425  98.07% | ok
+static (fixed)           100     40    446   5749    1748550  95.72% |    446  63.81% |    446  95.72% | ok
+static (fixed)           108     37    482      0    1759011  89.10% |    482  59.39% |    482  89.10% | ok
+static (fixed)           128     31    575      0    1759011  74.69% |    575  49.79% |    575  74.69% | ok
+static (fixed)           160     25    713      0    1759011  60.23% |    713  40.15% |    713  60.23% | ok
+static (fixed)           200     20    891      0    1759011  48.20% |    891  32.13% |    891  48.20% | ok
+static (fixed)           256     15   1188      0    1759011  36.15% |   1188  24.10% |   1188  36.15% | ok
+
+results written to results/space_utilization.csv and results/space_utilization.md

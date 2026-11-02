@@ -1,0 +1,5 @@
+method,time_ms,idx_logical_reads,idx_logical_writes,idx_physical_reads,idx_physical_writes,data_logical_reads,data_logical_writes,data_physical_reads,data_physical_writes,height,index_pages,leaf_pages,internal_pages,avg_leaf_fill,keys,recids
+existing,8.26,35478,18029,23,132,453,0,439,0,2,110,109,1,0.6442,17810,17813
+incremental,10.78,35478,18029,65,174,17360,17813,9,462,2,110,109,1,0.6442,17810,17813
+bulkload,1.53,2,74,2,74,454,0,439,0,2,72,71,1,0.9858,17810,17813
+sort_step,7.76,0,0,0,0,17812,17813,433,454,,,,,,,

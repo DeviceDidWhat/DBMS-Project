@@ -1,0 +1,7 @@
+method,query,queries,records,time_ms,idx_logical_reads,idx_physical_reads,data_logical_reads,data_physical_reads,correct
+existing,point,2000,1785,5.68,7797,1833,1785,1752,yes
+existing,range,200,19933,4.50,20660,356,19933,2412,yes
+incremental,point,2000,1785,5.77,7797,1833,1785,1752,yes
+incremental,range,200,19933,5.20,20660,356,19933,2412,yes
+bulkload,point,2000,1785,5.21,7794,1751,1785,1743,yes
+bulkload,range,200,19933,2.71,20599,246,19933,674,yes
