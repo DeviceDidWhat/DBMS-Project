@@ -94,9 +94,9 @@ bin/testbulk: $(B)/testbulk.o $(NEW_AM) $(AM_OBJ) $(PF_OBJ)
 
 # ---------------- running ----------------
 run: all
-	./bin/buftest   | tee results/buftest_output.txt
-	./bin/spacetest | tee results/spacetest_output.txt
-	./bin/indextest | tee results/indextest_output.txt
+	./bin/buftest   | see results/buftest_output.txt
+	./bin/spacetest | see results/spacetest_output.txt
+	./bin/indextest | see results/indextest_output.txt
 
 plots:
 	$(PYTHON) scripts/plot_results.py
